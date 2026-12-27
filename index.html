@@ -177,7 +177,10 @@ svg { width: 18px; height: 18px; flex: none; }
 @keyframes ring { from { scale: .86; opacity: 1; } to { scale: 1.35; opacity: 0; } }
 .player:hover .player__big { scale: 1.08; }
 .player__big:active { scale: .94; }
-.player.is-sound .player__big { opacity: 0; pointer-events: none; }
+/* 27.12: while the loop plays, nothing covers the middle of the frame; the button is back on hover, focus and pause */
+.player:not(.is-paused) .player__big:not(:focus-visible) { opacity: 0; }
+@media (hover: hover) { .player:hover .player__big:not(:focus-visible) { opacity: 1 !important; } }
+.player__video { cursor: pointer; }
 /* "Turn on sound": the pill is what you see, the button around it is the tap area (44 px at least) */
 .player__sound { position: absolute; left: 8px; top: 8px; padding: 6px; border-radius: 999px; color: #fff; transition: opacity .25s, visibility 0s; }
 .player__sound > span { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: rgba(13,13,13,.78); font: 500 15px/1 var(--f-label); letter-spacing: -.02em; white-space: nowrap; transition: background .2s, scale .3s var(--ease); }
@@ -185,31 +188,15 @@ svg { width: 18px; height: 18px; flex: none; }
 .player__sound:hover > span { background: #000; }
 .player__sound:active > span { scale: .96; }
 .player__sound:focus-visible { outline-color: #fff; outline-offset: -4px; border-radius: 999px; box-shadow: inset 0 0 0 7px rgba(13,13,13,.78); }
-.player.is-sound .player__sound { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
-.player__bar {
-  position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px 8px; border-radius: 14px;
-  background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  opacity: 0; translate: 0 8px; transition: opacity .3s, translate .45s var(--ease);
-}
-.player:hover .player__bar, .player:focus-within .player__bar, .player.is-touch .player__bar { opacity: 1; translate: 0 0; }
-.player__track { position: relative; height: 14px; display: flex; align-items: center; }
-.player__track::before { content: ""; position: absolute; left: 0; right: 0; height: 3px; border-radius: 3px; background: rgba(255,255,255,.22); }
-.player__fill { position: absolute; left: 0; height: 3px; border-radius: 3px; background: #fff; width: 0; pointer-events: none; }
-.player__seek { position: relative; z-index: 1; width: 100%; margin: 0; height: 14px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
-.player__seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
-.player__seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
-.player__seek::-moz-range-track { background: transparent; }
-.player__row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-.player__btn { display: grid; place-items: center; min-width: 30px; height: 28px; border-radius: 8px; color: #fff; transition: background .2s; }
-.player__btn:hover { background: rgba(255,255,255,.1); }
+.player__name { position: absolute; left: 14px; bottom: 14px; height: 40px; padding: 0 16px; display: flex; align-items: center; border-radius: 999px; background: rgba(13,13,13,.78); font: 500 15px/1 var(--f-label); letter-spacing: -.02em; white-space: nowrap; pointer-events: none; }
+.player__btn { position: absolute; right: 8px; bottom: 8px; padding: 6px; border-radius: 50%; color: #fff; }
+.player__btn > span { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(13,13,13,.78); transition: background .2s, scale .3s var(--ease); }
+.player__btn:hover > span { background: #000; }
+.player__btn:active > span { scale: .96; }
+.player__btn:focus-visible { outline-color: #fff; outline-offset: -4px; box-shadow: inset 0 0 0 7px rgba(13,13,13,.78); }
 .player__btn svg { width: 16px; height: 16px; fill: currentColor; }
 .player__btn .i-play, .player.is-paused .player__btn .i-pause { display: none; }
 .player.is-paused .player__btn .i-play { display: block; }
-.player__btn .i-sound, .player.is-sound .player__btn .i-muted { display: none; }
-.player.is-sound .player__btn .i-sound { display: block; }
-.player__time { font: 400 12px/1 var(--f-label); color: #fff; font-variant-numeric: tabular-nums; margin-left: 4px; }
-.player__spacer { flex: 1; }
-.player__rate { font: 500 12px/1 var(--f-label); padding: 0 8px; }
 
 /* ---------- bento ---------- */
 #work { padding-top: 52px; }
@@ -501,12 +488,14 @@ kbd { font: inherit; color: #bdbdbd; }
   .hero__actions .btn { padding: 0 16px; }
   .marquee { margin-top: 36px; }
   .marquee__track li { font-size: 17px; }
-  .player { margin-top: 40px; aspect-ratio: 16 / 10; border-radius: 14px; }
+  .player { margin-top: 40px; border-radius: 14px; } /* 16:9 on phones too: the reel is never cropped */
   .player__big { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
-  .player__bar { left: 8px; right: 8px; bottom: 8px; }
   .player__sound { left: 2px; top: 1px; }
   .player__sound > span { height: 32px; padding: 0 12px 0 9px; gap: 6px; font-size: 13px; }
   .player__sound svg { width: 17px; height: 17px; }
+  .player__name { left: 8px; bottom: 8px; height: 32px; padding: 0 12px; font-size: 13px; }
+  .player__btn { right: 2px; bottom: 2px; }
+  .player__btn > span { width: 32px; height: 32px; }
   .section { padding-top: 64px; }
   .bento { grid-template-columns: 1fr; gap: 20px; }
   .bento__two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -656,36 +645,21 @@ kbd { font: inherit; color: #bdbdbd; }
     </ul>
   </div>
 
-  <figure class="player hero-in" style="--d:300ms" data-player>
-    <!-- speed: no src in the HTML. main.js sets it after the first screen: px/showreel_v5_720.mp4 (8 MB) on phones, px/showreel_v5.mp4 on desktop.
-         25.12: Lovin, Wylsacom x Magssory, Dobrosvyaz, then the reel that was here before. A new cut = a new file name (browsers keep media for 7 days) -->
-    <video class="player__video" poster="media/showreel_v5.webp" data-src="media/px/showreel_v5.mp4" data-src-mobile="media/px/showreel_v5_720.mp4" muted playsinline loop preload="none" aria-label="Showreel: promo concepts for Lovin, Wylsacom x Magssory and Dobrosvyaz, Phantom and Spotify concept films, map animation for a YouTube channel, a documentary collage, the Pinned app concept and two talking-head reels" data-i18n-attr="aria-label:showreel"></video>
-    <!-- 25.12: the reel starts silent; this button is seen without hover. It hides while the sound is on (.is-sound) -->
+  <figure class="player hero-in is-paused" style="--d:300ms" data-player data-film="media/showreel_2026_full.mp4" data-captions="showreel" data-posters="media/showreel_2026.jpg" data-ratio="16/9">
+    <!-- 27.12 Showreel 2026. In the page: a silent loop (1280 px, 3.9 MB), main.js sets its src after the first screen.
+         A click opens the full film with sound in the lightbox. A new cut = new file names (browsers keep media for 7 days) -->
+    <video class="player__video" poster="media/showreel_2026.jpg" data-src="media/showreel_2026_loop.mp4" muted playsinline loop preload="none" aria-label="Showreel 2026" data-i18n-attr="aria-label:showreel"></video>
+    <!-- the loop is silent; this button is seen without hover and opens the film with sound -->
     <button class="player__sound" type="button" aria-label="Turn on sound" data-i18n-attr="aria-label:pl_sound">
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="pl_sound">Turn on sound</span></span>
     </button>
     <button class="player__big" type="button" aria-label="Play with sound" data-i18n-attr="aria-label:pl_big">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>
     </button>
-    <div class="player__bar">
-      <div class="player__track"><input class="player__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" data-i18n-attr="aria-label:pl_seek"><span class="player__fill"></span></div>
-      <div class="player__row">
-        <button class="player__btn" type="button" data-act="play" aria-label="Pause">
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>
-        </button>
-        <button class="player__btn" type="button" data-act="mute" aria-label="Unmute">
-          <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        </button>
-        <span class="player__time"><span data-cur>0:00</span> / <span data-dur>1:44</span></span>
-        <span class="player__spacer"></span>
-        <button class="player__btn player__rate" type="button" data-act="rate" aria-label="Playback speed" data-i18n-attr="aria-label:pl_rate">1x</button>
-        <button class="player__btn" type="button" data-act="fs" aria-label="Full screen" data-i18n-attr="aria-label:pl_fs">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-        </button>
-      </div>
-    </div>
+    <span class="player__name" data-i18n="showreel">Showreel 2026</span>
+    <button class="player__btn" type="button" aria-label="Pause">
+      <span><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg></span>
+    </button>
   </figure>
 </header>
 
@@ -1134,9 +1108,9 @@ const RU = {
   cta_sample: 'Пробник на 15 секунд бесплатно', cta_dm: 'Написать в Telegram',
   marquee: 'Программы и форматы',
   mq_reels: 'Рилсы со спикером', mq_product: 'Продуктовые ролики', mq_3d: '3D-вставки', mq_captions: 'Анимированные титры', mq_realestate: 'Видео для недвижимости',
-  showreel: 'Шоурил: промо концепты Lovin, Wylsacom × Magssory и Добросвязь, концепт-ролики Phantom и Spotify, анимация карт для YouTube-канала, документальный коллаж, концепт приложения Pinned и два рилса со спикером',
-  pl_big: 'Смотреть со звуком', pl_sound: 'Включить звук', pl_seek: 'Перемотка', pl_rate: 'Скорость', pl_fs: 'На весь экран',
-  pl_play: 'Смотреть', pl_pause: 'Пауза', pl_mute: 'Выключить звук', pl_unmute: 'Включить звук',
+  showreel: 'Шоурил 2026',
+  pl_big: 'Смотреть со звуком', pl_sound: 'Включить звук',
+  pl_play: 'Смотреть', pl_pause: 'Пауза',
   work: 'Работы', t_product: 'Концепт-ролики Phantom и Spotify', t_sunsama: 'Концепт-ролик Sunsama', t_vsl: 'The Manhattan Purchase, коллаж для VSL', card_doc: 'Документальный коллаж', card_gta: 'Вставки для игровых роликов', t_gta: 'Вставки для игровых роликов: GTA 5 RP', note_gta: 'GTA 5 RP: фраза ведущего превращается в 6–10 секунд анимации', card_ww2: 'Коллаж на карте', t_ww2: 'Коллаж-анимация на карте: Вторая мировая', card_yt: 'Монтаж для YouTube', t_yt: 'Монтаж YouTube-ролика: 3D, плашки-списки, графика', card_galleon: '3D-сцена в Blender', t_galleon: '3D-сцена в Blender: галеон XVIII века', note_galleon: 'Галеон XVIII века: модель, свет, анимация', card_villa: '3D-сцена в Blender', t_villa: '3D-сцена в Blender: дрон над виллой', note_villa: 'GTA 5 RP: дрон просвечивает виллу сквозь стены, 14 с', card_warehouse: '3D-сцена в Blender', t_warehouse: '3D-сцена в Blender: склад мафии', note_warehouse: 'GTA 5 RP: склад мафии на голографическом столе, 7 с', card_rover: '3D-сцена в Blender', t_rover: '3D-сцена в Blender: реконструкция засады', note_rover: 'Реконструкция сцены: засада на кортеж у переезда, 30 с', card_exile: '3D в живом кадре', t_exile: '3D в живом кадре', note_exile: 'Трекинг, свет и тени из сцены · Blender', 
   card_lovin: 'Lovin', card_wylsacom: 'Wylsacom × Magssory', card_dobrosvyaz: 'Добросвязь', card_saas_concept: 'SaaS Concept',
   card_vlad: 'Анимация карт для YouTube-канала на 250 тыс.+ подписчиков', card_vlad2: 'Границы Литвы и Беларуси',
@@ -1189,7 +1163,7 @@ const RU = {
   lang_code: 'EN', lang_label: 'Switch to English'
 };
 const EN_JS = {
-  pl_play: 'Play', pl_pause: 'Pause', pl_mute: 'Mute', pl_unmute: 'Unmute',
+  pl_play: 'Play', pl_pause: 'Pause',
   err_name: 'Add your name.', err_contact: 'Add a way to reach you: email, Telegram or WhatsApp.', err_video: 'Add a link to your video.',
   err_all: 'Add your name, a way to reach you and the video link.', err_long: 'The highlighted field is too long, please shorten it.',
   err_rate: 'Too many requests in a row. Wait a few minutes and press Try again.',
@@ -1401,16 +1375,13 @@ const EN_JS = {
   /* ---- showreel player ---- */
   const player = document.querySelector('[data-player]');
   if (player) {
-    const v = player.querySelector('video'); v.muted = true; v.playsInline = true; // starts silent; sound only after a click on the player
-    /* speed: the showreel has no src in the HTML. It starts loading after the first screen is drawn:
-       720p (8 MB) on phones and slow or Save-Data connections, 1080p on desktop */
-    const conn = navigator.connection || {};
-    const small = matchMedia('(max-width: 820px)').matches || conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '');
-    let reelInView = false;
+    const v = player.querySelector('video'); v.muted = true; v.playsInline = true; // always silent: the sound is in the lightbox
+    /* speed: the loop has no src in the HTML. It starts loading after the first screen is drawn */
+    let reelInView = false, held = false; // held: the visitor pressed pause, only the visitor starts it again
+    const run = () => { if (reelInView && !held && !box.open && v.getAttribute('src')) v.play().catch(() => {}); };
     const loadReel = () => {
       if (v.getAttribute('src')) return;
-      v.preload = 'auto'; v.src = small ? v.dataset.srcMobile : v.dataset.src;
-      if (reelInView) v.play().catch(() => {});
+      v.preload = 'auto'; v.src = v.dataset.src; run();
     };
     const afterFirstScreen = () => setTimeout(loadReel, 250);
     if (direct) afterLoop(afterFirstScreen);
@@ -1418,47 +1389,17 @@ const EN_JS = {
       if (document.readyState === 'complete') afterFirstScreen(); else addEventListener('load', afterFirstScreen, { once: true });
       setTimeout(loadReel, 3000); // a slow image must not hold the reel back for long
     }
-    const seek = player.querySelector('.player__seek');
-    const fill = player.querySelector('.player__fill');
-    const cur = player.querySelector('[data-cur]');
-    const dur = player.querySelector('[data-dur]');
-    const rateBtn = player.querySelector('[data-act="rate"]');
-    const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-    const sync = () => {
-      player.classList.toggle('is-paused', v.paused);
-      player.classList.toggle('is-sound', !v.muted);
-      player.querySelector('[data-act="play"]').setAttribute('aria-label', t(v.paused ? 'pl_play' : 'pl_pause'));
-      player.querySelector('[data-act="mute"]').setAttribute('aria-label', t(v.muted ? 'pl_unmute' : 'pl_mute'));
-    };
-    v.addEventListener('loadedmetadata', () => { dur.textContent = fmt(v.duration); });
-    v.addEventListener('timeupdate', () => {
-      if (!v.duration) return;
-      const p = v.currentTime / v.duration;
-      seek.value = Math.round(p * 1000); fill.style.width = `${p * 100}%`; cur.textContent = fmt(v.currentTime);
-    });
-    ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, sync));
-    seek.addEventListener('input', () => { if (v.duration) v.currentTime = seek.value / 1000 * v.duration; });
-    player.querySelector('.player__big').addEventListener('click', () => { loadReel(); v.muted = false; v.currentTime = 0; v.play().catch(() => {}); });
-    /* sound on where the reel is now: no restart, a paused reel goes on */
-    player.querySelector('.player__sound').addEventListener('click', e => {
-      loadReel(); v.muted = false; if (v.paused) v.play().catch(() => {});
-      if (!e.detail) player.querySelector('[data-act="mute"]').focus({ preventScroll: true }); // keyboard: this button hides, the focus goes to mute
-    });
+    const hold = player.querySelector('.player__btn');
+    const sync = () => { player.classList.toggle('is-paused', v.paused); hold.setAttribute('aria-label', t(v.paused ? 'pl_play' : 'pl_pause')); };
+    ['play', 'pause'].forEach(ev => v.addEventListener(ev, sync));
     player.addEventListener('click', e => {
-      loadReel();
-      const act = e.target.closest('[data-act]')?.dataset.act;
-      if (act === 'play') v.paused ? v.play() : v.pause();
-      if (act === 'mute') v.muted = !v.muted;
-      if (act === 'rate') { const r = [1, 1.5, 2, 0.5]; v.playbackRate = r[(r.indexOf(v.playbackRate) + 1) % r.length]; rateBtn.textContent = `${v.playbackRate}x`; }
-      if (act === 'fs') { const t = player.requestFullscreen ? player : v; (t.requestFullscreen || v.webkitEnterFullscreen).call(t); }
-      if (!act && e.target === v) v.paused ? v.play() : v.pause();
+      if (e.target.closest('.player__btn')) { loadReel(); held = !v.paused; if (held) v.pause(); else v.play().catch(() => {}); return; }
+      v.pause(); openFilm(player, run); // the loop waits under the lightbox and goes on when it closes
     });
-    if (!canHover) player.classList.add('is-touch');
     // the showreel is the main content and has a pause button: it plays muted even with reduced motion
     new IntersectionObserver(([e]) => {
       reelInView = e.isIntersecting;
-      if (!e.isIntersecting) { v.pause(); v.muted = true; } // sound never outlives the visitor looking at the reel
-      else if (v.muted && v.getAttribute('src')) v.play().catch(() => {});
+      if (reelInView) run(); else v.pause();
     }, { threshold: 0.25 }).observe(player);
     sync(); onLang.push(sync);
   }
@@ -1467,7 +1408,6 @@ const EN_JS = {
   const cards = [...document.querySelectorAll('.card')];
   const pill = document.querySelector('.cursor-pill');
   /* card previews are silent, always: sound lives only in the lightbox, after a click */
-  const reel = document.querySelector('.player__video');
   cards.forEach(c => { const v = c.querySelector('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true; });
   /* speed: card posters are in data-poster and load only when the card is a screen away */
   const setPoster = v => { if (v.dataset.poster && !v.getAttribute('poster')) v.poster = v.dataset.poster; };
@@ -1475,7 +1415,7 @@ const EN_JS = {
     if (e.isIntersecting) { setPoster(e.target.querySelector('video')); posterIO.unobserve(e.target); }
   }), { rootMargin: '600px 0px' });
   cards.forEach(c => posterIO.observe(c));
-  const play = card => { const v = card.querySelector('video'); setPoster(v); v.muted = true; if (reel && !reel.muted) reel.muted = true; v.preload = 'auto'; card.classList.add('is-playing'); const p = v.play(); if (p) p.catch(() => {}); };
+  const play = card => { const v = card.querySelector('video'); setPoster(v); v.muted = true; v.preload = 'auto'; card.classList.add('is-playing'); const p = v.play(); if (p) p.catch(() => {}); };
   const stop = card => { if (card.hasAttribute('data-autoplay') && card.dataset.inview === '1' && !reduce) return; card.classList.remove('is-playing'); card.querySelector('video').pause(); };
   /* data-autoplay cards loop on their own while on screen (desktop too) */
   if (!reduce) {
@@ -1542,10 +1482,8 @@ const EN_JS = {
     bv.poster = posters[idx] || ''; bv.src = list[idx]; label(); bv.play().catch(() => {});
     if (list.length > 1) count.textContent = `${idx + 1} / ${list.length}`;
   };
-  cards.forEach(card => card.addEventListener('click', e => {
-    if (!box.showModal) return; // old browsers follow the link to the mp4
-    e.preventDefault();
-    pill.classList.remove('is-on'); stop(card);
+  function openFilm(card, onClose) {
+    if (!box.showModal) { location.href = card.dataset.film; return; } // old browsers: just the mp4
     /* a card inside [data-set] (travel) opens every film of its set, starting from itself:
        film = href, poster = data-film-poster, caption key = data-caption. A new card in the set needs nothing else */
     const set = card.closest('[data-set]');
@@ -1565,7 +1503,14 @@ const EN_JS = {
     box.toggleAttribute('data-small', card.hasAttribute('data-small')); // weak source: shown smaller
     box.toggleAttribute('data-silent', card.hasAttribute('data-silent')); // no sound track: no sound button
     [prev, next, count].forEach(b => { b.hidden = list.length < 2; });
+    if (onClose) box.addEventListener('close', onClose, { once: true });
     box.showModal(); show(start);
+  }
+  cards.forEach(card => card.addEventListener('click', e => {
+    if (!box.showModal) return; // old browsers follow the link to the mp4
+    e.preventDefault();
+    pill.classList.remove('is-on'); stop(card);
+    openFilm(card);
   }));
   prev.addEventListener('click', () => show(idx - 1));
   next.addEventListener('click', () => show(idx + 1));
