@@ -436,6 +436,22 @@ kbd { font: inherit; color: #bdbdbd; }
 .foot__mail { color: var(--quote); transition: color .2s; }
 .foot__mail:hover { color: #fff; }
 
+/* ---------- credits: a small link under a card, the list opens in a dialog ---------- */
+.credits-link { grid-column: 1 / -1; justify-self: start; margin: -16px 0 -8px; padding: 10px 4px; font: 400 13px/20px var(--f-label); color: #9a9a9a; text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 3px; transition: color .2s; }
+.credits-link:hover { color: #fff; }
+.credits { width: min(620px, 100% - 32px); max-height: min(80vh, 720px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: #cfcfcf; overflow: auto; overscroll-behavior: contain; }
+.credits::backdrop { background: rgba(0,0,0,.8); }
+.credits__in { padding: 28px; font: 400 14px/21px var(--f-text); text-align: left; }
+.credits h2 { margin: 0; font: 500 22px/28px var(--f-display); letter-spacing: -.02em; color: #fff; }
+.credits h3 { margin: 22px 0 0; font: 500 15px/21px var(--f-text); color: #fff; }
+.credits p { margin: 4px 0 0; color: #a5a5a5; }
+.credits ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.credits li { padding: 6px 0; overflow-wrap: anywhere; }
+.credits a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
+.credits__close { margin-top: 20px; }
+.credits a[rel~="license"] { white-space: nowrap; }
+@media (min-width: 641px) { .card.card--bright::after { background: linear-gradient(180deg, transparent 52%, rgba(0,0,0,.8) 86%, rgba(0,0,0,.9)); } } /* white and yellow frames: the caption stays readable */
+
 /* ---------- lightbox ---------- */
 .lightbox { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; display: grid; grid-template-columns: auto auto auto; place-content: center; align-items: center; gap: 20px; }
 .lightbox:not([open]) { display: none; }
@@ -509,7 +525,6 @@ kbd { font: inherit; color: #bdbdbd; }
   .card--gta::after { background: linear-gradient(180deg, transparent 36%, rgba(0,0,0,.84) 70%, rgba(0,0,0,.92)); }
   .card--gta .card__label { left: 16px; right: 62px; bottom: 12px; font-size: 17px; line-height: 22px; }
   .card--gta .card__note { font-size: 11px; line-height: 14px; }
-  .card--expert .card__label { font-size: 15px; line-height: 20px; } /* the title keeps to one line and off the white frame */
   .set { gap: 20px; }
   /* phone: the two stacks stay side by side (both covers on one screen), smaller, the cards behind closer */
   .stacks { margin-top: 22px; padding-inline: 18px; gap: 24px 14px; }
@@ -698,12 +713,20 @@ kbd { font: inherit; color: #bdbdbd; }
       <span class="card__label" data-i18n="card_yt">YouTube editing</span>
       <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
     </a>
-    <!-- 28.12 3D graphics for a talking-head video: a concept, 43 s, with sound. The card is a silent loop of the 3D scenes only. card--gta = the dark strip under the caption on bright frames. -->
-    <a class="card card--full card--gta card--expert" href="media/film_expert3d.mp4" data-film="media/film_expert3d.mp4" data-ratio="16/9" data-autoplay data-title="3D graphics for a talking-head video" data-i18n-attr="data-title:card_expert3d" data-reveal>
-      <video src="media/card_expert3d.mp4" data-poster="media/card_expert3d.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
-      <span class="card__label"><span data-i18n="card_expert3d">3D graphics for a talking-head video</span><span class="card__note" data-i18n="note_expert3d">Concept: a watch, a compass, a cube and a signpost in Blender, 43 s</span></span>
+    <!-- 28.12 (Nikita): cards by type of content, two films in each, the arrows in the lightbox flip them. The word "concept" is not used here.
+         The collage and the Minecraft film use CC BY / CC BY-SA pictures: the credits link under the card must stay while the film is on the site. -->
+    <a class="card card--full card--gta card--bright" href="media/film_collage.mp4" data-gallery="media/film_collage.mp4|media/film_expert3d.mp4" data-captions="cap_collage|cap_3d" data-ratio="16/9" data-autoplay data-title="Expert content" data-i18n-attr="data-title:card_expert" data-reveal>
+      <video src="media/card_expert_v1.mp4" data-poster="media/card_expert_v1.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <span class="card__label"><span data-i18n="card_expert">Expert content</span><span class="card__note" data-i18n="note_expert">Collage and 3D graphics</span></span>
       <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
     </a>
+    <button class="credits-link" type="button" data-credits data-i18n="cr_open">Credits and sources</button>
+    <a class="card card--full card--gta card--bright" href="media/film_roblox.mp4" data-gallery="media/film_roblox.mp4|media/film_minecraft.mp4" data-captions="cap_roblox|cap_minecraft" data-ratio="16/9" data-autoplay data-title="Gaming content" data-i18n-attr="data-title:card_gaming" data-reveal>
+      <video src="media/card_gaming_v1.mp4" data-poster="media/card_gaming_v1.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <span class="card__label"><span data-i18n="card_gaming">Gaming content</span><span class="card__note" data-i18n="note_gaming">Roblox and Minecraft</span></span>
+      <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
+    </a>
+    <button class="credits-link" type="button" data-credits data-i18n="cr_open">Credits and sources</button>
     <!-- 23.12 Motion inserts for gaming videos (GTA 5 RP): four inserts in one cut, 25 s. After YouTube editing; /?lang=en#gaming and /?lang=ru#gaming open the page right on it. -->
     <a class="card card--full card--gta" id="gaming" data-silent href="media/film_gta_v2.mp4" data-film="media/film_gta_v2.mp4" data-ratio="16/9" data-autoplay data-title="Gaming inserts: GTA 5 RP" data-i18n-attr="data-title:t_gta" data-reveal>
       <video src="media/card_gta_v2.mp4" data-poster="media/card_gta_v2.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
@@ -1034,6 +1057,34 @@ kbd { font: inherit; color: #bdbdbd; }
 
 </main>
 
+<!-- Credits: opened by [data-credits] under the cards -->
+<dialog class="credits" aria-labelledby="credits-h">
+  <div class="credits__in">
+    <h2 id="credits-h" data-i18n="cr_title">Credits and sources</h2>
+    <h3 data-i18n="cr_photo">Photos in the collage</h3>
+    <p data-i18n="cr_photo_note">All photos were changed: cut out, recoloured, some of them cropped. Source: Wikimedia Commons.</p>
+    <ul>
+      <li>QWSTION, <a href="https://commons.wikimedia.org/wiki/File:Qwstion-shopper-raw-blend-natural-leather-mco.jpg" target="_blank" rel="noopener">“Qwstion-shopper-raw-blend-natural-leather-mco”</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></li>
+      <li>Frank Vincentz, <a href="https://commons.wikimedia.org/wiki/File:Sonsbeck_-_Ferkelmarktbrunnen_04_ies.jpg" target="_blank" rel="noopener">“Sonsbeck - Ferkelmarktbrunnen 04 ies”</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a></li>
+      <li>Sammyday, <a href="https://commons.wikimedia.org/wiki/File:Sac_1.JPG" target="_blank" rel="noopener">“Sac 1”</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a></li>
+      <li>Sever123, <a href="https://commons.wikimedia.org/wiki/File:Russia,_Krasnojarsk,_Norilsk,_Norilsk,_Youth_Avenue_,_5_-_Molodezhny_Ave.,_5_(Norilsk)_WMID2284936.jpg" target="_blank" rel="noopener">“Russia, Krasnojarsk, Norilsk, Norilsk, Youth Avenue , 5 - Molodezhny Ave., 5 (Norilsk) WMID2284936”</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a></li>
+      <li>Thomas Bresson, <a href="https://commons.wikimedia.org/wiki/File:2013-05-19_15-03-51-nuages.jpg" target="_blank" rel="noopener">“2013-05-19 15-03-51-nuages”</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener license">CC BY 3.0</a></li>
+      <li>PedroSimoes7, <a href="https://commons.wikimedia.org/wiki/File:Retour_du_supermarch%C3%A9.jpg" target="_blank" rel="noopener">“Retour du supermarché”</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a></li>
+      <li>sophie &amp; cie from Rouen, Normandie, France, <a href="https://commons.wikimedia.org/wiki/File:2785193272_-_Flickr_-_Biscarotte.jpg" target="_blank" rel="noopener">“2785193272 - Flickr - Biscarotte”</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a></li>
+    </ul>
+    <h3 data-i18n="cr_icons">Item icons in the Minecraft video</h3>
+    <p data-i18n="cr_icons_note">The icons were changed.</p>
+    <ul>
+      <li><a href="https://github.com/VoxeLibre/VoxeLibre" target="_blank" rel="noopener">VoxeLibre</a>, <span data-i18n="cr_based">based on</span> Pixel Perfection (XSSheep), <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></li>
+    </ul>
+    <h3 data-i18n="cr_music">Music in the collage</h3>
+    <ul>
+      <li>Arulo, “Trill Beat”, <a href="https://mixkit.co/license/#musicFree" target="_blank" rel="noopener">Mixkit Stock Music Free License</a></li>
+    </ul>
+    <button class="btn btn--dark credits__close" type="button" data-i18n="cr_close">Close</button>
+  </div>
+</dialog>
+
 <dialog class="lightbox" aria-label="Video" data-i18n-attr="aria-label:lb">
   <button class="lightbox__close" type="button" aria-label="Close" data-i18n-attr="aria-label:lb_close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -1119,7 +1170,7 @@ const RU = {
   showreel: 'Шоурил 2026',
   pl_big: 'Смотреть со звуком', pl_sound: 'Включить звук', pl_sound_off: 'Выключить звук',
   pl_play: 'Смотреть', pl_pause: 'Пауза',
-  work: 'Работы', t_product: 'Концепт-ролики Phantom и Spotify', t_sunsama: 'Концепт-ролик Sunsama', t_vsl: 'The Manhattan Purchase, коллаж для VSL', card_doc: 'Документальный коллаж', card_expert3d: '3D-графика для экспертного видео', note_expert3d: 'Концепт: часы, компас, кубик и указатель в Blender, 43 с', card_gta: 'Вставки для игровых роликов', t_gta: 'Вставки для игровых роликов: GTA 5 RP', note_gta: 'GTA 5 RP: фраза ведущего превращается в 6–10 секунд анимации', card_ww2: 'Коллаж на карте', t_ww2: 'Коллаж-анимация на карте: Вторая мировая', card_yt: 'Монтаж для YouTube', t_yt: 'Монтаж YouTube-ролика: 3D, плашки-списки, графика', card_galleon: '3D-сцена в Blender', t_galleon: '3D-сцена в Blender: галеон XVIII века', note_galleon: 'Галеон XVIII века: модель, свет, анимация', card_villa: '3D-сцена в Blender', t_villa: '3D-сцена в Blender: дрон над виллой', note_villa: 'GTA 5 RP: дрон просвечивает виллу сквозь стены, 14 с', card_warehouse: '3D-сцена в Blender', t_warehouse: '3D-сцена в Blender: склад мафии', note_warehouse: 'GTA 5 RP: склад мафии на голографическом столе, 7 с', card_rover: '3D-сцена в Blender', t_rover: '3D-сцена в Blender: реконструкция засады', note_rover: 'Реконструкция сцены: засада на кортеж у переезда, 30 с', card_exile: '3D в живом кадре', t_exile: '3D в живом кадре', note_exile: 'Трекинг, свет и тени из сцены · Blender', 
+  work: 'Работы', t_product: 'Концепт-ролики Phantom и Spotify', t_sunsama: 'Концепт-ролик Sunsama', t_vsl: 'The Manhattan Purchase, коллаж для VSL', card_doc: 'Документальный коллаж', card_expert: 'Экспертный контент', note_expert: 'Коллаж и 3D-графика', card_gaming: 'Игровой контент', note_gaming: 'Roblox и Minecraft', card_gta: 'Вставки для игровых роликов', t_gta: 'Вставки для игровых роликов: GTA 5 RP', note_gta: 'GTA 5 RP: фраза ведущего превращается в 6–10 секунд анимации', card_ww2: 'Коллаж на карте', t_ww2: 'Коллаж-анимация на карте: Вторая мировая', card_yt: 'Монтаж для YouTube', t_yt: 'Монтаж YouTube-ролика: 3D, плашки-списки, графика', card_galleon: '3D-сцена в Blender', t_galleon: '3D-сцена в Blender: галеон XVIII века', note_galleon: 'Галеон XVIII века: модель, свет, анимация', card_villa: '3D-сцена в Blender', t_villa: '3D-сцена в Blender: дрон над виллой', note_villa: 'GTA 5 RP: дрон просвечивает виллу сквозь стены, 14 с', card_warehouse: '3D-сцена в Blender', t_warehouse: '3D-сцена в Blender: склад мафии', note_warehouse: 'GTA 5 RP: склад мафии на голографическом столе, 7 с', card_rover: '3D-сцена в Blender', t_rover: '3D-сцена в Blender: реконструкция засады', note_rover: 'Реконструкция сцены: засада на кортеж у переезда, 30 с', card_exile: '3D в живом кадре', t_exile: '3D в живом кадре', note_exile: 'Трекинг, свет и тени из сцены · Blender', 
   card_lovin: 'Lovin', card_wylsacom: 'Wylsacom × Magssory', card_dobrosvyaz: 'Добросвязь', card_saas_concept: 'SaaS Concept',
   card_vlad: 'Анимация карт для YouTube-канала на 250 тыс.+ подписчиков', card_vlad2: 'Границы Литвы и Беларуси',
   t_pinned: 'Концепт приложения Pinned', t_bitepal: 'Концепт приложения BitePal',
@@ -1167,6 +1218,10 @@ const RU = {
   err_server: 'Не отправилось из-за сбоя на сайте. Нажмите «Отправить ещё раз» через минуту.', f_retry: 'Отправить ещё раз',
   err_small: 'Бесплатный пробник я делаю для каналов от 50 тыс. подписчиков. Канал меньше? Напишите мне в Telegram, обсудим.',
   f_alt: 'или напишите мне в', f_sending: 'Отправляю…',
+  cr_open: 'Авторы и источники', cr_title: 'Авторы и источники', cr_photo: 'Фото в коллаже',
+  cr_photo_note: 'Все снимки изменены: вырезаны, перекрашены, часть обрезана. Источник: Wikimedia Commons.',
+  cr_icons: 'Иконки предметов в ролике Minecraft', cr_icons_note: 'Иконки изменены.', cr_based: 'на основе', cr_music: 'Музыка в коллаже', cr_close: 'Закрыть',
+  cap_collage: 'Коллаж', cap_3d: '3D-графика', cap_roblox: 'Roblox', cap_minecraft: 'Minecraft',
   cap_w2: 'Рилс', cap_sm: '', cap_concept: 'Промо концепт',
   lang_code: 'EN', lang_label: 'Switch to English'
 };
@@ -1179,6 +1234,7 @@ const EN_JS = {
   err_server: "Didn't send because of a glitch on my side. Press Try again in a minute.",
   err_small: "The free sample is for channels with 50k+ followers. Smaller channel? DM me on X and we'll talk.",
   f_sending: 'Sending…',
+  cap_collage: 'Collage', cap_3d: '3D graphics', cap_roblox: 'Roblox', cap_minecraft: 'Minecraft',
   cap_w2: 'Short-form reel', cap_sm: '', cap_concept: 'Promo concept',
   cap_re: '', // no break inside the brand
   lang_code: 'RU', lang_label: 'Русская версия'
@@ -1553,6 +1609,12 @@ const EN_JS = {
   box.querySelector('.lightbox__close').addEventListener('click', () => box.close());
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
   box.addEventListener('close', () => { bv.pause(); bv.removeAttribute('src'); bv.load(); });
+
+  /* ---- credits ---- */
+  const credits = document.querySelector('.credits');
+  document.querySelectorAll('[data-credits]').forEach(b => b.addEventListener('click', () => { if (credits.showModal) credits.showModal(); else credits.setAttribute('open', ''); credits.scrollTop = 0; }));
+  credits.querySelector('.credits__close').addEventListener('click', () => credits.close());
+  credits.addEventListener('click', e => { if (e.target === credits) credits.close(); });
 
   /* ---- quote rows (process, testimonials): the light passes from one to the next (desktop), follows the swipe (phone) ---- */
   document.querySelectorAll('[data-quotes]').forEach(quotesEl => {
