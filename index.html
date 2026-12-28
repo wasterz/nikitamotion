@@ -507,6 +507,7 @@ kbd { font: inherit; color: #bdbdbd; }
   .card--gta::after { background: linear-gradient(180deg, transparent 36%, rgba(0,0,0,.84) 70%, rgba(0,0,0,.92)); }
   .card--gta .card__label { left: 16px; right: 62px; bottom: 12px; font-size: 17px; line-height: 22px; }
   .card--gta .card__note { font-size: 11px; line-height: 14px; }
+  .card--expert .card__label { font-size: 15px; line-height: 20px; } /* the title keeps to one line and off the white frame */
   .set { gap: 20px; }
   /* phone: the two stacks stay side by side (both covers on one screen), smaller, the cards behind closer */
   .stacks { margin-top: 22px; padding-inline: 18px; gap: 24px 14px; }
@@ -693,6 +694,12 @@ kbd { font: inherit; color: #bdbdbd; }
     <a class="card card--wide" href="media/px/film_yt.mp4" data-film="media/px/film_yt.mp4" data-ratio="16/9" data-title="YouTube video edit: 3D, list callouts, graphics" data-i18n-attr="data-title:t_yt" data-reveal>
       <video src="media/px/card_yt.mp4" data-poster="media/px/card_yt.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
       <span class="card__label" data-i18n="card_yt">YouTube editing</span>
+      <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
+    </a>
+    <!-- 28.12 3D graphics for a talking-head video: a concept, 43 s, with sound. The card is a silent loop of the 3D scenes only. card--gta = the dark strip under the caption on bright frames. -->
+    <a class="card card--full card--gta card--expert" href="media/film_expert3d.mp4" data-film="media/film_expert3d.mp4" data-ratio="16/9" data-autoplay data-title="3D graphics for a talking-head video" data-i18n-attr="data-title:card_expert3d" data-reveal>
+      <video src="media/card_expert3d.mp4" data-poster="media/card_expert3d.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <span class="card__label"><span data-i18n="card_expert3d">3D graphics for a talking-head video</span><span class="card__note" data-i18n="note_expert3d">Concept: a watch, a compass, a cube and a signpost in Blender, 43 s</span></span>
       <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
     </a>
     <!-- 23.12 Motion inserts for gaming videos (GTA 5 RP): four inserts in one cut, 25 s. After YouTube editing; /?lang=en#gaming and /?lang=ru#gaming open the page right on it. -->
@@ -1111,7 +1118,7 @@ const RU = {
   showreel: 'Шоурил 2026',
   pl_big: 'Смотреть со звуком', pl_sound: 'Включить звук',
   pl_play: 'Смотреть', pl_pause: 'Пауза',
-  work: 'Работы', t_product: 'Концепт-ролики Phantom и Spotify', t_sunsama: 'Концепт-ролик Sunsama', t_vsl: 'The Manhattan Purchase, коллаж для VSL', card_doc: 'Документальный коллаж', card_gta: 'Вставки для игровых роликов', t_gta: 'Вставки для игровых роликов: GTA 5 RP', note_gta: 'GTA 5 RP: фраза ведущего превращается в 6–10 секунд анимации', card_ww2: 'Коллаж на карте', t_ww2: 'Коллаж-анимация на карте: Вторая мировая', card_yt: 'Монтаж для YouTube', t_yt: 'Монтаж YouTube-ролика: 3D, плашки-списки, графика', card_galleon: '3D-сцена в Blender', t_galleon: '3D-сцена в Blender: галеон XVIII века', note_galleon: 'Галеон XVIII века: модель, свет, анимация', card_villa: '3D-сцена в Blender', t_villa: '3D-сцена в Blender: дрон над виллой', note_villa: 'GTA 5 RP: дрон просвечивает виллу сквозь стены, 14 с', card_warehouse: '3D-сцена в Blender', t_warehouse: '3D-сцена в Blender: склад мафии', note_warehouse: 'GTA 5 RP: склад мафии на голографическом столе, 7 с', card_rover: '3D-сцена в Blender', t_rover: '3D-сцена в Blender: реконструкция засады', note_rover: 'Реконструкция сцены: засада на кортеж у переезда, 30 с', card_exile: '3D в живом кадре', t_exile: '3D в живом кадре', note_exile: 'Трекинг, свет и тени из сцены · Blender', 
+  work: 'Работы', t_product: 'Концепт-ролики Phantom и Spotify', t_sunsama: 'Концепт-ролик Sunsama', t_vsl: 'The Manhattan Purchase, коллаж для VSL', card_doc: 'Документальный коллаж', card_expert3d: '3D-графика для экспертного видео', note_expert3d: 'Концепт: часы, компас, кубик и указатель в Blender, 43 с', card_gta: 'Вставки для игровых роликов', t_gta: 'Вставки для игровых роликов: GTA 5 RP', note_gta: 'GTA 5 RP: фраза ведущего превращается в 6–10 секунд анимации', card_ww2: 'Коллаж на карте', t_ww2: 'Коллаж-анимация на карте: Вторая мировая', card_yt: 'Монтаж для YouTube', t_yt: 'Монтаж YouTube-ролика: 3D, плашки-списки, графика', card_galleon: '3D-сцена в Blender', t_galleon: '3D-сцена в Blender: галеон XVIII века', note_galleon: 'Галеон XVIII века: модель, свет, анимация', card_villa: '3D-сцена в Blender', t_villa: '3D-сцена в Blender: дрон над виллой', note_villa: 'GTA 5 RP: дрон просвечивает виллу сквозь стены, 14 с', card_warehouse: '3D-сцена в Blender', t_warehouse: '3D-сцена в Blender: склад мафии', note_warehouse: 'GTA 5 RP: склад мафии на голографическом столе, 7 с', card_rover: '3D-сцена в Blender', t_rover: '3D-сцена в Blender: реконструкция засады', note_rover: 'Реконструкция сцены: засада на кортеж у переезда, 30 с', card_exile: '3D в живом кадре', t_exile: '3D в живом кадре', note_exile: 'Трекинг, свет и тени из сцены · Blender', 
   card_lovin: 'Lovin', card_wylsacom: 'Wylsacom × Magssory', card_dobrosvyaz: 'Добросвязь', card_saas_concept: 'SaaS Concept',
   card_vlad: 'Анимация карт для YouTube-канала на 250 тыс.+ подписчиков', card_vlad2: 'Границы Литвы и Беларуси',
   t_pinned: 'Концепт приложения Pinned', t_bitepal: 'Концепт приложения BitePal',
