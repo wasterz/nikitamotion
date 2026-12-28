@@ -162,12 +162,18 @@ dialog::backdrop{background:#030405e6}
 @media(hover:hover){.jump a:hover{color:#fff}}
 @media(max-width:1100px) and (min-width:701px){.grid.g4{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.vtop{padding-top:132px}.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.grid.g2,.grid.g23{grid-template-columns:minmax(0,1fr)}.g23 li:nth-child(n){grid-column:auto}.g4 .cap{margin-top:10px;height:26px}}
+
+.lg{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38);color:#fff;font-size:15px;font-weight:560;letter-spacing:0;transition:background .25s,color .25s}
+@media(hover:hover){.lg:hover{background:#f6f6f4;color:#0a0a0b}}
+.top .lg{margin-right:calc(-1*clamp(4px,1.2vw,22px));animation:rise .66s var(--in) .45s backwards}
+@media(max-width:700px){.lg{width:44px;height:44px;font-size:13px}.top .r{gap:9px}.top .lg{margin-right:0}.top .pill .arr{display:none}.top .pill{padding:0 14px}.top .logo img{width:112px;height:auto}}
+@media(max-width:374px){.top .logo img{width:92px}.top .r{gap:6px}.top .pill{padding:0 11px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
 <main>
-<section class="vtop"><header class="top"><a class="logo" href="../"><img src="../../media/logo.png" width="449" height="60" alt="nikitamotion"></a><span class="r"><a class="to" href="../"><span>Motion</span></a><a class="pill" href="https://t.me/nikitaw3" target="_blank" rel="noopener"><span class="l">Message on Telegram</span><span class="s">Message</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6.5 5H15v8.5"/></svg></a></span></header><h1><span class="ln"><span>Video</span></span></h1><nav class="jump" aria-label="Sections"><a href="#reels">Reels</a><a href="#estate">Real estate</a><a href="#youtube">YouTube</a><a href="#maps">Maps</a><a href="#games">Games</a><a href="#collage">Collages</a><a href="#3d">3D</a></nav></section>
+<section class="vtop"><header class="top"><a class="logo" href="../"><img src="../../media/logo.png" width="449" height="60" alt="nikitamotion"></a><span class="r"><a class="to" href="../"><span>Motion</span></a><a class="lg" href="../../ru/video/" hreflang="ru" lang="ru" title="Переключить на русский" aria-label="RU: Переключить на русский">RU</a><a class="pill" href="https://t.me/nikitaw3" target="_blank" rel="noopener"><span class="l">Message on Telegram</span><span class="s">Message</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6.5 5H15v8.5"/></svg></a></span></header><h1><span class="ln"><span>Video</span></span></h1><nav class="jump" aria-label="Sections"><a href="#reels">Reels</a><a href="#estate">Real estate</a><a href="#youtube">YouTube</a><a href="#maps">Maps</a><a href="#games">Games</a><a href="#collage">Collages</a><a href="#3d">3D</a></nav></section>
 <div id="work" class="vids"><section class="all sec" id="reels"><h2 class="wait" data-let>Talking-head reels</h2><ul class="grid g4">
 <li><a class="work tall" href="../../media/px/reel_w2.mp4" data-title="Talking-head reel" aria-label="Talking-head reel, 00:08"  style="--g:190,60,110">
 <span class="shot"><span class="clip"><img src="../../media/w/v_w2.webp" width="540" height="960" alt="" decoding="async" loading="lazy"><video data-src="../../media/w/v_w2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span></span>
