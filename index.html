@@ -185,6 +185,8 @@ svg { width: 18px; height: 18px; flex: none; }
 .player__sound { position: absolute; left: 8px; top: 8px; padding: 6px; border-radius: 999px; color: #fff; transition: opacity .25s, visibility 0s; }
 .player__sound > span { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: rgba(13,13,13,.78); font: 500 15px/1 var(--f-label); letter-spacing: -.02em; white-space: nowrap; transition: background .2s, scale .3s var(--ease); }
 .player__sound svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.player__sound .i-off, .player.is-sound .player__sound .i-on { display: none; }
+.player.is-sound .player__sound .i-off { display: block; }
 .player__sound:hover > span { background: #000; }
 .player__sound:active > span { scale: .96; }
 .player__sound:focus-visible { outline-color: #fff; outline-offset: -4px; border-radius: 999px; box-shadow: inset 0 0 0 7px rgba(13,13,13,.78); }
@@ -647,12 +649,12 @@ kbd { font: inherit; color: #bdbdbd; }
   </div>
 
   <figure class="player hero-in is-paused" style="--d:300ms" data-player data-film="media/showreel_2026_full.mp4" data-captions="showreel" data-posters="media/showreel_2026.jpg" data-ratio="16/9">
-    <!-- 27.12 Showreel 2026. In the page: a silent loop (1280 px, 3.9 MB), main.js sets its src after the first screen.
+    <!-- 27.12 Showreel 2026. In the page: a light cut with sound (1280 px, 6.8 MB), it starts muted; main.js sets its src after the first screen.
          A click opens the full film with sound in the lightbox. A new cut = new file names (browsers keep media for 7 days) -->
-    <video class="player__video" poster="media/showreel_2026.jpg" data-src="media/showreel_2026_loop.mp4" muted playsinline loop preload="none" aria-label="Showreel 2026" data-i18n-attr="aria-label:showreel"></video>
-    <!-- the loop is silent; this button is seen without hover and opens the film with sound -->
+    <video class="player__video" poster="media/showreel_2026.jpg" data-src="media/showreel_2026_sound.mp4" muted playsinline loop preload="none" aria-label="Showreel 2026" data-i18n-attr="aria-label:showreel"></video>
+    <!-- 28.12: turns the sound of this reel on and off right here, never opens the lightbox -->
     <button class="player__sound" type="button" aria-label="Turn on sound" data-i18n-attr="aria-label:pl_sound">
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="pl_sound">Turn on sound</span></span>
+      <span><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="pl_sound">Turn on sound</span></span>
     </button>
     <button class="player__big" type="button" aria-label="Play with sound" data-i18n-attr="aria-label:pl_big">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>
@@ -1115,7 +1117,7 @@ const RU = {
   marquee: 'Программы и форматы',
   mq_reels: 'Рилсы со спикером', mq_product: 'Продуктовые ролики', mq_3d: '3D-вставки', mq_captions: 'Анимированные титры', mq_realestate: 'Видео для недвижимости',
   showreel: 'Шоурил 2026',
-  pl_big: 'Смотреть со звуком', pl_sound: 'Включить звук',
+  pl_big: 'Смотреть со звуком', pl_sound: 'Включить звук', pl_sound_off: 'Выключить звук',
   pl_play: 'Смотреть', pl_pause: 'Пауза',
   work: 'Работы', t_product: 'Концепт-ролики Phantom и Spotify', t_sunsama: 'Концепт-ролик Sunsama', t_vsl: 'The Manhattan Purchase, коллаж для VSL', card_doc: 'Документальный коллаж', card_expert3d: '3D-графика для экспертного видео', note_expert3d: 'Концепт: часы, компас, кубик и указатель в Blender, 43 с', card_gta: 'Вставки для игровых роликов', t_gta: 'Вставки для игровых роликов: GTA 5 RP', note_gta: 'GTA 5 RP: фраза ведущего превращается в 6–10 секунд анимации', card_ww2: 'Коллаж на карте', t_ww2: 'Коллаж-анимация на карте: Вторая мировая', card_yt: 'Монтаж для YouTube', t_yt: 'Монтаж YouTube-ролика: 3D, плашки-списки, графика', card_galleon: '3D-сцена в Blender', t_galleon: '3D-сцена в Blender: галеон XVIII века', note_galleon: 'Галеон XVIII века: модель, свет, анимация', card_villa: '3D-сцена в Blender', t_villa: '3D-сцена в Blender: дрон над виллой', note_villa: 'GTA 5 RP: дрон просвечивает виллу сквозь стены, 14 с', card_warehouse: '3D-сцена в Blender', t_warehouse: '3D-сцена в Blender: склад мафии', note_warehouse: 'GTA 5 RP: склад мафии на голографическом столе, 7 с', card_rover: '3D-сцена в Blender', t_rover: '3D-сцена в Blender: реконструкция засады', note_rover: 'Реконструкция сцены: засада на кортеж у переезда, 30 с', card_exile: '3D в живом кадре', t_exile: '3D в живом кадре', note_exile: 'Трекинг, свет и тени из сцены · Blender', 
   card_lovin: 'Lovin', card_wylsacom: 'Wylsacom × Magssory', card_dobrosvyaz: 'Добросвязь', card_saas_concept: 'SaaS Concept',
@@ -1169,7 +1171,7 @@ const RU = {
   lang_code: 'EN', lang_label: 'Switch to English'
 };
 const EN_JS = {
-  pl_play: 'Play', pl_pause: 'Pause',
+  pl_play: 'Play', pl_pause: 'Pause', pl_sound_off: 'Turn sound off',
   err_name: 'Add your name.', err_contact: 'Add a way to reach you: email, Telegram or WhatsApp.', err_video: 'Add a link to your video.',
   err_all: 'Add your name, a way to reach you and the video link.', err_long: 'The highlighted field is too long, please shorten it.',
   err_rate: 'Too many requests in a row. Wait a few minutes and press Try again.',
@@ -1381,7 +1383,7 @@ const EN_JS = {
   /* ---- showreel player ---- */
   const player = document.querySelector('[data-player]');
   if (player) {
-    const v = player.querySelector('video'); v.muted = true; v.playsInline = true; // always silent: the sound is in the lightbox
+    const v = player.querySelector('video'); v.muted = true; v.playsInline = true; // starts muted; sound only after a press on the sound button
     /* speed: the loop has no src in the HTML. It starts loading after the first screen is drawn */
     let reelInView = false, held = false; // held: the visitor pressed pause, only the visitor starts it again
     const run = () => { if (reelInView && !held && !box.open && v.getAttribute('src')) v.play().catch(() => {}); };
@@ -1396,16 +1398,37 @@ const EN_JS = {
       setTimeout(loadReel, 3000); // a slow image must not hold the reel back for long
     }
     const hold = player.querySelector('.player__btn');
-    const sync = () => { player.classList.toggle('is-paused', v.paused); hold.setAttribute('aria-label', t(v.paused ? 'pl_play' : 'pl_pause')); };
-    ['play', 'pause'].forEach(ev => v.addEventListener(ev, sync));
+    const snd = player.querySelector('.player__sound'), sndText = snd.querySelector('[data-i18n]');
+    /* sound right on the page: on = from the current moment, volume rises in half a second (iOS keeps its own volume, there it is just on) */
+    let on = false, fade = 0;
+    const ramp = (to, ms, done) => {
+      cancelAnimationFrame(fade); const from = v.volume, t0 = performance.now();
+      const step = now => { const p = Math.min(Math.max(now - t0, 0) / ms, 1); v.volume = from + (to - from) * p; if (p < 1) fade = requestAnimationFrame(step); else if (done) done(); };
+      fade = requestAnimationFrame(step);
+    };
+    const sync = () => {
+      player.classList.toggle('is-paused', v.paused); hold.setAttribute('aria-label', t(v.paused ? 'pl_play' : 'pl_pause'));
+      player.classList.toggle('is-sound', on); sndText.textContent = t(on ? 'pl_sound_off' : 'pl_sound'); snd.setAttribute('aria-label', sndText.textContent);
+    };
+    const quiet = () => { cancelAnimationFrame(fade); v.muted = true; on = false; sync(); };
+    const toggleSound = () => {
+      loadReel();
+      if (on) { on = false; sync(); ramp(0, 200, quiet); return; }
+      on = true; held = false; v.volume = 0; v.muted = false; sync(); ramp(1, 500);
+      v.play().catch(err => { if (err.name === 'NotAllowedError') { quiet(); run(); } });
+    };
+    v.addEventListener('play', sync); v.addEventListener('pause', quiet);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
+    document.addEventListener('film-open', quiet); // the lightbox has its own sound: one track at a time
     player.addEventListener('click', e => {
       if (e.target.closest('.player__btn')) { loadReel(); held = !v.paused; if (held) v.pause(); else v.play().catch(() => {}); return; }
+      if (e.target.closest('.player__sound')) { toggleSound(); return; }
       v.pause(); openFilm(player, run); // the loop waits under the lightbox and goes on when it closes
     });
     // the showreel is the main content and has a pause button: it plays muted even with reduced motion
     new IntersectionObserver(([e]) => {
       reelInView = e.isIntersecting;
-      if (reelInView) run(); else v.pause();
+      if (reelInView) run(); else { v.pause(); quiet(); }
     }, { threshold: 0.25 }).observe(player);
     sync(); onLang.push(sync);
   }
@@ -1509,6 +1532,7 @@ const EN_JS = {
     box.toggleAttribute('data-small', card.hasAttribute('data-small')); // weak source: shown smaller
     box.toggleAttribute('data-silent', card.hasAttribute('data-silent')); // no sound track: no sound button
     [prev, next, count].forEach(b => { b.hidden = list.length < 2; });
+    document.dispatchEvent(new Event('film-open'));
     if (onClose) box.addEventListener('close', onClose, { once: true });
     box.showModal(); show(start);
   }
